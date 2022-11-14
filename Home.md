@@ -51,7 +51,7 @@ Supports POST. Attach JSON of orders to calculate. Returns new JSON with:
 * Since the starting direction was proceeding one (or more) directions without deliveries (if any such existed), the route will skip as many empty areas as possible.
 4) The route finally returns to base. 
 
-## How is the distance using the other methods calculated?
+## How is the distance calculated using the other methods?
 * The distance_by_foot is calculated by delivering the orders one by one, going back and forth from the logistics office.
 * The distance_by_shortest is sorted in ascending order, starting with the delivery closest to the office, and ending with the one furthest away. Very effective if they are all in the same direction. Very inefficient if not.
 * The distance_by_direction is sorted after direction. The program looks in the north direction first and then travels clockwise. Effective overall, but can unnecessarily move over empty areas in order to reach next delivery, and may have to go "back and forth" inside respective direction.
@@ -64,11 +64,12 @@ Likewise, if the deliveries are in the North to South-East, the 'Super Deliverie
 
 Let's say the 'Super Deliveries' method is in the middle of the East district and starts targeting the next delivery.
 One of them is closer to the office than the other, but they are **equally far** from the current location.
-The program then chooses the last address considered and moves further away from the office. It then has to travel back, closer to the office again to reach the last order in the direction area. As it turns out, the next area of direction (South-East) have orders very far away. The program has to travel out from the center of the map yet again in order to go there.
+The program then chooses the last address considered and moves further away from the office. It then has to travel back, closer to the office again to reach the last order in the direction area. Then, it turns out the next area of direction (South-East) have orders very far away. The program has to travel out from the center of the map yet again in order to go there.
 
-It would have been better targeting the innermost order closest to the office first, then the order in between, then the one further out, and lastly move to the next area of delivery orders, already being on the way there.
+Since the orders considered were equally far away, it would have been better targeting the innermost order closest to the office first, then the order in between, then the one further out, and lastly move to the next area of delivery orders, already being on the way there. 'Super Deliveries' do not account for this.
+On the other hand, if the next direction of orders would have been closer to the center of the map, the impact on the total distance would have been less, perhaps even favorable.
 
-However, Super Deliveries yields the best result in >80% of the time for few orders and 95% of the time for many orders. When it misses, it only miss by a few kilometers compared to the winning method.
+**Super Deliveries yields the best result in >80% of the time for few orders and 95% of the time for many orders.** When it misses, it only miss by a few kilometers compared to the winning method.
 
 # Show us an example of how this can look
 The screenshot below is from the GUI version of Super Deliveries which is available in its own repository.
