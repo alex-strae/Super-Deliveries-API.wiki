@@ -3,7 +3,7 @@ The goal of the program is to:
 1) Load all existing orders and 40 addresses from a database.
 2) Attach a unique, randomized address to each order. Create a graph from the addresses.
 3) Optional: Choose a weight limit, as if you were delivering by bicycle for example, and grab the most valuable combination of orders that meets the weight requirement. This is done through a dynamic implementation of the knapsack problem that allows you to get not only a total value, but the order(s) the value come from.
-4) Attempt to find the fastest route in the city to deliver selected orders in one run, using custom logic and the A* search algorithm. Display the final route through the city. Compare the distance traveled with other means of route calculation. Was Super Deliveries the best?
+4) Attempt to find the fastest route in the city to deliver selected orders in one run, using custom logic and the A* search algorithm. Display the final route through the city. Compare the distance traveled with other means of route calculation. Was 'Super Deliveries' the best?
 
 ## External libraries
 Super Deliveries uses the flask framework and SQLAlchemy. The following are every import from external libraries:
@@ -25,14 +25,14 @@ All CRUD operations; Create, Read, Update and Delete any order in the database.
 * Sending a DELETE requires no JSON - instead, **send the request to /orders/{id}** , {id} being the id of the order you'd have deleted. Returns null.
 
 ### ~/addresses
-Supports GET. Returns all rows with columns id, name, coordinate_x and coordinate_y from table addresses.
+Supports GET. Returns all rows with columns id, name, coordinate_x and coordinate_y from table 'addresses'.
 
 ### ~/limitingFactor/{factor}
 Supports POST. 
-Attach JSON of all orders to be considered and POST to /limitingFactor/{factor}, with {factor} being the weight limit. For example, ~/limitingFactor/22 to set a weight limit of 22 kilos. Returns a new JSON with a combination of orders that in total meets the weight requirement and with the highest total value.
+Requires JSON of all orders to be considered and POST to /limitingFactor/{factor}, with {factor} being the weight limit. For example, ~/limitingFactor/22 to set a weight limit of 22 kilos. Returns a new JSON with a combination of orders that in total meets the weight requirement and with the highest total value.
 
 ### ~/getResults
-Supports POST. Attach JSON of orders to calculate. Returns new JSON with:
+Supports POST. Requires JSON of orders to calculate. Returns new JSON with:
 * Calculated distances for all delivery methods. Compare them and see which one was best.
 * Location of the logistics office
 * The path the program traveled when delivering orders according to the Super Deliveries method
@@ -40,9 +40,9 @@ Supports POST. Attach JSON of orders to calculate. Returns new JSON with:
 
 ## In practice:
 1) GET all orders. Add, update or delete any as you please.
-2) If you want, POST the orders to the knapsack (limitingFactor) and have the most valuable combination returned that meets that weight requirement.
+2) If you want, POST a JSON of the orders to the knapsack (limitingFactor) and have the most valuable combination returned that meets specified weight requirement.
 3) GET all addresses. Using the provided coordinates in each address you can populate a table (a 2D-map) of 4 rows and 10 columns of addresses. You now have a table of all addresses, and all destinations since each order have a delivery address attached to it.
-4) Get the final results by POSTING chosen orders to getResults. Update your table with the final path the program traveled.
+4) Get the final results by POSTING JSON of chosen orders to getResults. Update your table with the final path the program traveled.
 
 # How does the 'Super Deliveries' method work?
 1) It starts with the direction proceeding a direction void of deliveries (if any). If all directions have deliveries, it starts with the direction with fewest deliveries. Then it travels clockwise.
