@@ -72,7 +72,7 @@ On the other hand, if the next direction of orders would have been closer to the
 **Super Deliveries yields the best result in >80% of the time for few orders and 95% of the time for many orders.** When it misses, it only miss by a few kilometers compared to the winning method.
 
 ## Other logic inside the program
-* Behind the scenes, the program creates a graph of addresses from addresses in the database. Depending of the coordinates of the address, every address is awarded a direction from current logistics office.
+* Behind the scenes, the program creates a graph of addresses from addresses in the database. Based on the coordinates of the address, every address is awarded a direction from current logistics office.
 When using default addresses and without changing the logistics office variable, the logistics office address is in the center of the "map".
 
 * The dynamic knapsack solution not only saves a total value inside a 2d-array but a list of the orders this value came from. This is what allows the program to return a JSON with not just a maximum total value number for given weight, but the orders this value is derived from.
