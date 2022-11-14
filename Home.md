@@ -77,7 +77,7 @@ When using default addresses and without changing the logistics office variable,
 
 * The dynamic knapsack solution not only saves a total value inside a 2d-array but a list of the orders this value came from. This is what allows the program to return a JSON with not just a maximum total value number for given weight, but the orders this value is derived from.
 
-# Show us an example of how this can look
+# An example of how a frontend of this can look
 The screenshot below is from the GUI version of Super Deliveries which is available in its own repository.
 The code is more polished in the API version, however for purposes where you want to render a 2D-map in terminal, feel free to dive into the code in the GUI version.
 ![](https://user-images.githubusercontent.com/99674687/201478646-99ad7c86-9d85-4f3a-aa08-1b943c88dca2.png)
