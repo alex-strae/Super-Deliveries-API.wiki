@@ -73,3 +73,4 @@ However, Super Deliveries yields the best result in >80% of the time for few ord
 # Show us an example of how this can look
 The screenshot below is from the GUI version of Super Deliveries which is available in its own repository.
 The code is more polished in the API version, however for purposes where you want to render a 2D-map in terminal, feel free to dive into the code in the GUI version.
+![](https://user-images.githubusercontent.com/99674687/201478646-99ad7c86-9d85-4f3a-aa08-1b943c88dca2.png)
