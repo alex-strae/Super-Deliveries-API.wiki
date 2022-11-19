@@ -3,7 +3,8 @@ The goal of the program is to:
 1) Load all existing orders and 40 addresses from a database.
 2) Attach a unique, randomized address to each order. Create a graph from the addresses.
 3) Optional: Choose a weight limit, as if you were delivering by bicycle for example, and grab the most valuable combination of orders that meets the weight requirement. This is done through a dynamic implementation of the knapsack problem that allows you to get not only a total value, but the order(s) the value come from.
-4) Attempt to find the fastest route in the city to deliver selected orders in one run, using custom logic and the A* search algorithm. Display the final route through the city. Compare the distance traveled with other means of route calculation. Was 'Super Deliveries' the best?
+4) Attempt to find the fastest route in the city to deliver selected orders in one run, using custom logic and the A* search algorithm.
+5) Return the final route through the city. Compare the distance traveled with other means of route calculation. Was 'Super Deliveries' the best?
 
 ## External libraries
 Super Deliveries uses the flask framework and SQLAlchemy. The following are every import from external libraries:
